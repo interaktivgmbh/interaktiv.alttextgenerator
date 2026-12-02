@@ -1,3 +1,4 @@
+from interaktiv.aiclient.client import AIClientInitializationError
 from interaktiv.alttextgenerator.services.alt_text_suggestion.patch import (
     AltTextSuggestionPatch,
 )
@@ -8,6 +9,7 @@ from plone.namedfile.file import NamedImage
 from Products.CMFPlone.tests import dummy
 from unittest import mock
 
+import logging
 import pytest
 
 
@@ -155,3 +157,28 @@ class TestAltTextSuggestionPatch:
 
         # post condition
         assert service.request.response.status == 406
+
+    @mock.patch(
+        "interaktiv.alttextgenerator.services.alt_text_suggestion.patch.generate_alt_text_suggestion"
+    )
+    def test_alt_text_suggestion_patch__missing_client_config(
+        self, mock_generate_suggestion, service, caplog
+    ):
+        # setup
+        mock_generate_suggestion.side_effect = AIClientInitializationError(
+            "Failed to initialise AI Client. No API Key provided."
+        )
+        api.portal.set_registry_record(
+            "interaktiv.alttextgenerator.blacklisted_paths", []
+        )
+
+        # do it
+        with caplog.at_level(logging.WARNING):
+            result = service.reply()
+
+        # post condition
+        assert service.request.response.status == 503
+        assert result == {"message": "This service is currently not available."}
+        records = [r for r in caplog.records if "No API Key" in r.getMessage()]
+        assert records
+        assert all(r.levelno == logging.WARNING for r in records)
