@@ -9,6 +9,13 @@
 
 <!-- towncrier release notes start -->
 
+## 2.1.1 (2026-12-02)
+
+
+### Bug fixes:
+
+- A missing AI client configuration (API URL, key or model) is logged as a warning instead of an error, the endpoint still answers 503. @redram404
+
 ## 2.1.0 (2026-10-07)
 
 

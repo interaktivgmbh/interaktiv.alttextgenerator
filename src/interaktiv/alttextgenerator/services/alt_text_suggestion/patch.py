@@ -29,8 +29,9 @@ class AltTextSuggestionPatch(Service):
                 self.request.response.setStatus(500)
                 return {"message": "Failed to generate alt text suggestion."}
         except AIClientInitializationError as e:
+            # missing configuration, not a bug: keep it out of the error log
             self.request.response.setStatus(503)
-            logger.error(e)
+            logger.warning(e)
             return {"message": "This service is currently not available."}
 
         serializer = queryMultiAdapter((self.context, self.request), ISerializeToJson)
