@@ -36,7 +36,7 @@ dependencies = [
     "plone.api",
     "plone.restapi",
     "plone.volto",
-    "CairoSVG==2.7.1",
+    "CairoSVG>=2.9.1",
     "interaktiv.aiclient==3.0.0",
     "interaktiv.alttexts==2.0.0",
     "pillow-heif>=0.22.0,<2",
