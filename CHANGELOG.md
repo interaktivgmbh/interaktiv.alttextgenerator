@@ -9,6 +9,13 @@
 
 <!-- towncrier release notes start -->
 
+## 2.1.2 (2026-12-07)
+
+
+### Bug fixes:
+
+- Require CairoSVG >= 2.9.1 instead of the pin on 2.7.1, which is affected by known security advisories. @redram404
+
 ## 2.1.1 (2026-12-02)
 
 
